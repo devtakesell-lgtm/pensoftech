@@ -25,6 +25,7 @@ use App\Http\Controllers\Admin\LeadController as AdminLeadController;
 use App\Http\Controllers\Admin\LearnerController as AdminLearnerController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\Admin\PermissionController as AdminPermissionController;
+use App\Http\Controllers\Admin\ProfileController as AdminProfileController;
 use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
 use App\Http\Controllers\Admin\QuoteController as AdminQuoteController;
 use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
@@ -53,6 +54,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
             return redirect()->route('admin.dashboard');
         });
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+        // Personal Profile & Password (Available to all authenticated staff)
+        Route::prefix('profile')->name('profile.')->group(function () {
+            Route::get('/', [AdminProfileController::class, 'edit'])->name('edit');
+            Route::put('/', [AdminProfileController::class, 'update'])->name('update');
+            Route::put('/password', [AdminProfileController::class, 'updatePassword'])->name('password');
+        });
 
         // Leads Module
         Route::prefix('leads')->group(function () {

@@ -34,12 +34,15 @@
             </a>
             @can('view-settings')
                 <a class="dropdown-item d-flex align-items-center" href="{{ route('admin.settings') }}">
-                    <i class="bi bi-person-gear me-2 text-secondary"></i>Account Settings
-                </a>
-                <a class="dropdown-item d-flex align-items-center" href="{{ route('admin.settings') }}">
-                    <i class="bi bi-shield-lock me-2 text-secondary"></i>Change Password
+                    <i class="bi bi-sliders me-2 text-secondary"></i>Site Settings
                 </a>
             @endcan
+            <a class="dropdown-item d-flex align-items-center" href="{{ route('admin.profile.edit') }}">
+                <i class="bi bi-person-circle me-2 text-secondary"></i>My Profile
+            </a>
+            <a class="dropdown-item d-flex align-items-center" href="{{ route('admin.profile.edit') }}#password">
+                <i class="bi bi-shield-lock me-2 text-secondary"></i>Change Password
+            </a>
         </div>
 
         <div class="profile-menu-footer border-top pt-1 pb-1">
