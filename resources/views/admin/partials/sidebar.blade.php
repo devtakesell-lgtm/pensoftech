@@ -203,7 +203,8 @@
             @endcan
         @endcanany
 
-        @canany(['view-courses', 'view-instructors', 'view-course-applications', 'view-coupons', 'view-learners', 'view-course-enrollments'])
+        @canany(['view-courses', 'view-instructors', 'view-course-applications', 'view-coupons', 'view-learners',
+            'view-course-enrollments'])
             <div class="label">ACADEMY</div>
             @can('view-courses')
                 @php
@@ -217,11 +218,16 @@
                         request()->routeIs('admin.coupons*');
                 @endphp
                 <div class="nav-item-dropdown {{ $isCoursesActive ? 'open' : '' }}">
-                    <a class="nav nav-parent {{ $isCoursesActive ? 'parent-active' : 'collapsed' }}" data-bs-toggle="collapse"
-                        href="#coursesSubmenu" role="button" aria-expanded="{{ $isCoursesActive ? 'true' : 'false' }}"
-                        aria-controls="coursesSubmenu" title="Academy">
+                    <a class="nav nav-parent {{ $isCoursesActive ? 'parent-active' : 'collapsed' }}"
+                        data-bs-toggle="collapse" href="#coursesSubmenu" role="button"
+                        aria-expanded="{{ $isCoursesActive ? 'true' : 'false' }}" aria-controls="coursesSubmenu"
+                        title="Academy">
                         <i class="bi bi-mortarboard"></i>
                         <span class="nav-title">Courses</span>
+                        @if (($newApplicationsCount ?? 0) > 0)
+                            <span class="nav-badge"
+                                title="{{ $newApplicationsCount }} new applications">{{ $newApplicationsCount }}</span>
+                        @endif
                         <i class="bi bi-chevron-right nav-arrow"></i>
                     </a>
                     <div class="collapse {{ $isCoursesActive ? 'show' : '' }} nav-submenu" id="coursesSubmenu">
@@ -247,6 +253,10 @@
                                 href="{{ route('admin.course-applications.index') }}">
                                 <i class="bi bi-person-check"></i>
                                 <span>Applications</span>
+                                @if ($newApplicationsCount ?? 0 > 0)
+                                    <span class="nav-badge"
+                                        title="{{ $newApplicationsCount }} new applications">{{ $newApplicationsCount }}</span>
+                                @endif
                             </a>
                         @endcan
                         @can('view-learners')

@@ -3,8 +3,10 @@
 namespace App\Providers;
 
 use App\Enums\LeadStatus;
+use App\Enums\CourseApplicationStatus;
 use App\Models\Currency;
 use App\Models\Lead;
+use App\Models\CourseApplication;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\View;
@@ -40,6 +42,9 @@ class AppServiceProvider extends ServiceProvider
 
             if (! $view->offsetExists('newLeadsCount')) {
                 $view->with('newLeadsCount', rescue(fn () => Lead::where('status', LeadStatus::New)->count(), 0, report: false));
+            }
+            if (! $view->offsetExists('newApplicationsCount')){
+                $view->with('newApplicationsCount', rescue(fn() => CourseApplication::where('status', CourseApplicationStatus::Pending)->count(), 0, report: false));
             }
         });
     }

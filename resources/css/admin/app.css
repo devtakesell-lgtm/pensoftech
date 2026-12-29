@@ -1108,7 +1108,9 @@ body.sidebar-open .sidebar-backdrop {
 
 /* Refined Numeric Pill Badge (e.g. Leads 24) */
 .sidebar .nav .nav-badge,
-.sidebar .nav span.nav-badge {
+.sidebar .nav span.nav-badge,
+.sidebar .nav-sub-link .nav-badge,
+.sidebar .nav-sub-link span.nav-badge {
     margin-left: auto !important;
     background: rgba(244, 63, 94, 0.14) !important;
     border: 1px solid rgba(244, 63, 94, 0.35) !important;
@@ -1120,6 +1122,10 @@ body.sidebar-open .sidebar-backdrop {
     line-height: 1.3 !important;
     letter-spacing: normal !important;
     box-shadow: 0 1px 4px rgba(244, 63, 94, 0.15) !important;
+}
+
+.sidebar .nav-parent .nav-badge + .nav-arrow {
+    margin-left: 6px !important;
 }
 
 /* Bottom Sidebar Container */
